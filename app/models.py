@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
+from app.audio import AudioQuality
+
 
 class Attribute(BaseModel):
     prediction: str = "unknown"
@@ -20,4 +22,4 @@ class AnalyzeResponse(BaseModel):
     age_bracket: Attribute = Field(default_factory=Attribute)
     language: Attribute = Field(default_factory=Attribute)
     processing_ms: int = 0
-    audio_quality: str = "insufficient"  # good | degraded | insufficient
+    audio_quality: AudioQuality = "insufficient"
